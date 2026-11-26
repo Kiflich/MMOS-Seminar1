@@ -1,0 +1,24 @@
+; Labirint stranice "Put do mene" (Faljorin Sendker)
+; Retci koji počinju s ";" su komentari i preskaču se.
+;   #  zid               S  početak (ulaz)
+;      prolaz (razmak)   K  izlaz, soba "Kontakt"
+;   M F V P H            sobe; svako slovo odgovara polju "oznaka" u content.json
+; Pravila: sobe, S i K stoje na neparnim koordinatama (stupac i redak 1, 3, 5, ...),
+; rub je od zidova, a otvori u gornjem i donjem rubu samo su vizualni ulaz i izlaz.
+# #######################
+#S  #M        #         #
+### ##### ### ### # ### #
+#         #H# #   #   # #
+# ######### # # # ### # #
+#             # #     # #
+# ############# ####### #
+#   #           #V#   # #
+### ########### # # # # #
+# #       #   # #   # # #
+# ####### # # # ##### # #
+#     #   # #         # #
+# ### # ### ##### # ### #
+# #F  # #   #     # #   #
+# ##### # ### ####### ###
+#         #P           K#
+####################### #

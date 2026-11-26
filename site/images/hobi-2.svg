@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- PRIVREMENA SLIKA: zamijeni fotografijom hobija (2) i promijeni putanju u data/content.json -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2a52"/><stop offset="1" stop-color="#0e1430"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <path d="M80 110h60l20-30h80l20 30h60v130H80z M200 210a40 40 0 1 0 0-80 40 40 0 0 0 0 80z" fill="none" stroke="#ffb547" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
+  <text x="200" y="278" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" fill="#a4adc9">zamijeni fotografijom</text>
+</svg>

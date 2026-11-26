@@ -1,0 +1,159 @@
+{
+  "_upute": [
+    "Sav tekst stranice nalazi se u ovoj datoteci. Promjena ovdje = promjena na stranici, bez diranja koda.",
+    "Vrijednosti u [uglatim zagradama] su primjeri: zamijeni ih svojim podacima.",
+    "email.kodirano nastaje naredbom: printf '%s' 'ime@domena.hr' | rev | base64",
+    "Svaka soba ima 'oznaka' (slovo); isto slovo mora postojati u data/labirint.txt.",
+    "Tipovi blokova: tekst, popis, vremenska_crta, oznake, projekti, kartice, galerija."
+  ],
+  "osoba": {
+    "ime": "Faljorin Sendker",
+    "uloga": "Student · Linux, Docker i web",
+    "moto": "Svaki labirint ima izlaz, samo treba krenuti.",
+    "fotografija": "images/profil.svg",
+    "fotografija_opis": "Fotografija: Faljorin Sendker"
+  },
+  "poveznice": [
+    { "naziv": "GitHub", "url": "https://github.com/Kiflich", "ikona": "github" },
+    { "naziv": "LinkedIn", "url": "", "ikona": "linkedin" }
+  ],
+  "email": {
+    "kodirano": "bW9jLmVscG1heGVAcmVrZG5lcy5uaXJvamxhZg=="
+  },
+  "stranica": {
+    "izvorni_kod": "https://github.com/Kiflich/mmos-seminar1",
+    "docker_hub": ""
+  },
+  "sobe": [
+    {
+      "oznaka": "M",
+      "naslov": "O meni",
+      "ikona": "osoba",
+      "najava": "Prva soba: tko je zapravo na fotografiji.",
+      "blokovi": [
+        {
+          "tip": "tekst",
+          "odlomci": [
+            "Bok! Ja sam Faljorin, student koji voli razumjeti kako stvari rade ispod haube: od operacijskog sustava i mreže do web stranice koju upravo gledaš.",
+            "Ova stranica je moj CV u obliku igre. Sve što je u labirintu možeš vidjeti i bez igranja, jednim klikom na „Otključaj sve”."
+          ]
+        },
+        {
+          "tip": "popis",
+          "naslov": "Ukratko",
+          "stavke": [
+            "Radim na Linuxu (Linux Mint) i Windowsu 11",
+            "Najviše me zanimaju kontejneri, mreže i web",
+            "Učim tako da gradim stvari i dokumentiram ih"
+          ]
+        }
+      ]
+    },
+    {
+      "oznaka": "F",
+      "naslov": "Studij",
+      "ikona": "studij",
+      "najava": "Soba znanja: gdje i što studiram.",
+      "blokovi": [
+        {
+          "tip": "vremenska_crta",
+          "stavke": [
+            {
+              "razdoblje": "[2024.] – danas",
+              "naslov": "[Naziv studija]",
+              "mjesto": "[Fakultet, Sveučilište]",
+              "opis": "Kolegiji koji su mi najzanimljiviji: Mrežni i mobilni operacijski sustavi, [kolegij], [kolegij]."
+            },
+            {
+              "razdoblje": "[2020.] – [2024.]",
+              "naslov": "[Srednja škola / smjer]",
+              "mjesto": "[Grad]",
+              "opis": "[Kratko: smjer, završni rad ili nešto po čemu pamtiš školu.]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "oznaka": "V",
+      "naslov": "Vještine",
+      "ikona": "vjestine",
+      "najava": "Radionica: alati s kojima radim.",
+      "blokovi": [
+        {
+          "tip": "oznake",
+          "grupe": [
+            { "naziv": "Sustavi i alati", "stavke": ["Linux", "Bash", "Docker", "Docker Hub", "Git", "GitHub"] },
+            { "naziv": "Web", "stavke": ["HTML", "CSS", "JavaScript"] },
+            { "naziv": "Cloud", "stavke": ["Linux VM u oblaku", "DNS i domene", "HTTPS (Let's Encrypt)"] },
+            { "naziv": "Jezici", "stavke": ["Hrvatski (materinji)", "Engleski ([razina])"] }
+          ]
+        }
+      ]
+    },
+    {
+      "oznaka": "P",
+      "naslov": "Projekti",
+      "ikona": "projekti",
+      "najava": "Skladište: stvari koje sam napravio.",
+      "blokovi": [
+        {
+          "tip": "projekti",
+          "stavke": [
+            {
+              "naziv": "Put do mene (ova stranica)",
+              "opis": "Interaktivni CV u obliku labirinta: statična web aplikacija u Docker slici, objavljena na Docker Hubu i pokrenuta u oblaku.",
+              "tehnologije": ["HTML", "CSS", "JavaScript", "Docker"],
+              "url": "https://github.com/Kiflich/mmos-seminar1"
+            },
+            {
+              "naziv": "[Naziv projekta]",
+              "opis": "[Što projekt radi, koji problem rješava i koja je bila tvoja uloga.]",
+              "tehnologije": ["[tehnologija]", "[tehnologija]"],
+              "url": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "oznaka": "H",
+      "naslov": "Hobiji",
+      "ikona": "hobiji",
+      "najava": "Tajna soba: što radim kad ne gledam u terminal.",
+      "blokovi": [
+        {
+          "tip": "kartice",
+          "stavke": [
+            { "ikona": "planina", "naslov": "[Hobi 1]", "tekst": "[Jedna-dvije rečenice o hobiju.]" },
+            { "ikona": "kamera", "naslov": "[Hobi 2]", "tekst": "[Jedna-dvije rečenice o hobiju.]" },
+            { "ikona": "igra", "naslov": "[Hobi 3]", "tekst": "[Jedna-dvije rečenice o hobiju.]" }
+          ]
+        },
+        {
+          "tip": "galerija",
+          "stavke": [
+            { "src": "images/hobi-1.svg", "opis": "[Opis fotografije 1]" },
+            { "src": "images/hobi-2.svg", "opis": "[Opis fotografije 2]" },
+            { "src": "images/hobi-3.svg", "opis": "[Opis fotografije 3]" }
+          ]
+        }
+      ]
+    },
+    {
+      "oznaka": "K",
+      "naslov": "Kontakt",
+      "ikona": "kontakt",
+      "najava": "Zadnja soba: kako me kontaktirati.",
+      "blokovi": [
+        {
+          "tip": "tekst",
+          "odlomci": [
+            "Hvala na šetnji kroz moj labirint!",
+            "Za suradnju, praksu ili pitanje o projektu javi se e-poštom ili na mrežama ispod."
+          ]
+        }
+      ]
+    }
+  ]
+}

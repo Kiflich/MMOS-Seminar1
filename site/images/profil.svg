@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 370" width="320" height="370">
+  <!-- PRIVREMENA SLIKA: zamijeni svojom fotografijom (npr. images/profil.webp) i promijeni putanju u data/content.json -->
+  <defs>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2a52"/>
+      <stop offset="1" stop-color="#0e1430"/>
+    </linearGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcf87"/>
+      <stop offset="1" stop-color="#43e0c8"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="370" fill="url(#p)"/>
+  <circle cx="160" cy="150" r="58" fill="none" stroke="url(#o)" stroke-width="7"/>
+  <path d="M62 330c10-62 50-100 98-100s88 38 98 100" fill="none" stroke="url(#o)" stroke-width="7" stroke-linecap="round"/>
+  <text x="160" y="168" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="48" font-weight="700" fill="#ffcf87">FS</text>
+</svg>

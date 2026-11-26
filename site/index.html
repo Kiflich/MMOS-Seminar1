@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faljorin Sendker · Put do mene</title>
+  <meta name="description" content="Interaktivni CV Faljorina Sendkera: provedi me kroz labirint i otkrij studij, vještine, projekte i hobije.">
+  <meta name="author" content="Faljorin Sendker">
+  <meta name="theme-color" content="#0b1020">
+  <!-- pregled poveznice kad se podijeli na društvenim mrežama -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Faljorin Sendker · Put do mene">
+  <meta property="og:description" content="Interaktivni CV u obliku labirinta.">
+  <meta property="og:locale" content="hr_HR">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- fontovi naslovnice učitavaju se odmah da se tekst ne pomakne kad stignu -->
+  <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- sva logika je u modulima; nema skripti unutar HTML-a (strogi Content-Security-Policy) -->
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="preskoci-link" href="#cv">Preskoči na sadržaj</a>
+
+  <!-- ============ NASLOVNICA ============ -->
+  <header class="hero" id="vrh">
+    <div class="hero__sadrzaj">
+      <div class="heks heks--hero" id="heroHeks">
+        <div class="heks__sjaj" aria-hidden="true"></div>
+        <div class="heks__okvir"><img id="heroSlika" src="images/profil.svg" alt="Fotografija: Faljorin Sendker" width="320" height="370"></div>
+      </div>
+      <div class="hero__tekst">
+        <p class="hero__pozdrav">Bok, ja sam</p>
+        <h1 id="ime">Faljorin Sendker</h1>
+        <p class="hero__uloga" id="uloga"></p>
+        <p class="hero__moto" id="moto"></p>
+        <ul class="hero__poveznice" id="heroPoveznice"></ul>
+        <div class="hero__gumbi">
+          <a class="gumb gumb--glavni" href="#labirint" id="gumbUdi">Uđi u labirint</a>
+          <a class="gumb gumb--sporedni" href="#cv" id="gumbPreskoci">Preskoči igru, prikaži CV</a>
+        </div>
+      </div>
+    </div>
+    <a class="hero__skrol" href="#labirint" aria-hidden="true" tabindex="-1">
+      <span>skrolaj</span>
+      <svg viewBox="0 0 24 24" class="ikona"><path d="M12 4v16 M6 14l6 6 6-6"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <!-- ============ LABIRINT ============ -->
+    <section class="labirint" id="labirint" aria-labelledby="labirintNaslov">
+      <div class="labirint__glava">
+        <p class="nadnaslov">Igra · CV</p>
+        <h2 id="labirintNaslov">Provedi me kroz labirint</h2>
+        <p class="labirint__opis">U svakoj sobi otkriješ dio mene. Na izlazu te čeka kontakt.</p>
+      </div>
+
+      <div class="hud">
+        <ol class="napredak" id="napredak" aria-label="Sobe u labirintu"></ol>
+        <p class="napredak__broj" id="napredakBroj" aria-live="polite"></p>
+        <div class="hud__gumbi">
+          <button type="button" class="gumb-ikona" id="gumbZvuk" aria-pressed="false" title="Zvuk">
+            <svg viewBox="0 0 24 24" class="ikona" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z M16 9.5l5 5 M21 9.5l-5 5"/></svg>
+            <span class="nevidljivo">Zvuk</span>
+          </button>
+          <button type="button" class="gumb gumb--mali" id="gumbOtkljucaj">Otključaj sve</button>
+        </div>
+      </div>
+
+      <div class="labirint__okvir">
+        <div class="pozornica" id="pozornica" tabindex="0" role="application"
+             aria-label="Labirint. Strelice ili W A S D pomiču fotografiju, klik na polje vodi do njega. Sav sadržaj dostupan je i u CV-u ispod."
+             aria-describedby="napredakBroj">
+          <canvas id="platno"></canvas>
+          <div class="zeton heks" id="zeton" aria-hidden="true">
+            <div class="heks__okvir"><img id="zetonSlika" src="images/profil.svg" alt=""></div>
+          </div>
+          <canvas id="konfeti" class="konfeti" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <p class="uputa" id="uputa">
+        <span class="uputa--tipkovnica">Strelice / WASD ili klik na polje</span>
+        <span class="uputa--dodir">Dodirni polje ili povuci prstom</span>
+      </p>
+
+      <div class="dpad" aria-label="Upravljanje labirintom">
+        <button type="button" class="dpad__gumb dpad__gumb--gore" data-smjer="0,-1" aria-label="Gore"><svg viewBox="0 0 24 24" class="ikona" aria-hidden="true"><path d="M12 20V4 M6 10l6-6 6 6"/></svg></button>
+        <button type="button" class="dpad__gumb dpad__gumb--lijevo" data-smjer="-1,0" aria-label="Lijevo"><svg viewBox="0 0 24 24" class="ikona" aria-hidden="true"><path d="M20 12H4 M10 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="dpad__gumb dpad__gumb--desno" data-smjer="1,0" aria-label="Desno"><svg viewBox="0 0 24 24" class="ikona" aria-hidden="true"><path d="M4 12h16 M14 6l6 6-6 6"/></svg></button>
+        <button type="button" class="dpad__gumb dpad__gumb--dolje" data-smjer="0,1" aria-label="Dolje"><svg viewBox="0 0 24 24" class="ikona" aria-hidden="true"><path d="M12 4v16 M6 14l6 6 6-6"/></svg></button>
+      </div>
+    </section>
+
+    <!-- ============ CV ============ -->
+    <section class="cv" id="cv" aria-labelledby="cvNaslov">
+      <div class="cv__glava">
+        <p class="nadnaslov">Klasični prikaz</p>
+        <h2 id="cvNaslov">Sve o meni</h2>
+        <p>Sobe koje pronađeš u labirintu otključavaju se ovdje.</p>
+        <button type="button" class="gumb gumb--sporedni" id="gumbIspis">
+          <svg viewBox="0 0 24 24" class="ikona" aria-hidden="true"><path d="M7 9V3.5h10V9 M7 17.5H4.5V9h15v8.5H17 M7 14h10v6.5H7z"/></svg>
+          Spremi CV kao PDF
+        </button>
+      </div>
+      <div class="cv__mreza" id="cvMreza"></div>
+    </section>
+
+    <div class="greska" id="greska" hidden>
+      <h2>Sadržaj se nije učitao</h2>
+      <p id="greskaTekst"></p>
+      <p>Stranicu treba otvoriti preko web poslužitelja (npr. Docker kontejnera), a ne izravno kao datoteku.</p>
+    </div>
+  </main>
+
+  <!-- ============ PODNOŽJE ============ -->
+  <footer class="podnozje">
+    <p>© <span id="godina">2026</span> <span id="podnozjeIme">Faljorin Sendker</span> <span class="podnozje__verzija" id="verzija"></span></p>
+    <ul class="podnozje__poveznice" id="podnozjePoveznice"></ul>
+  </footer>
+
+  <!-- prozor koji se otvori kad se pronađe soba -->
+  <dialog class="prozor" id="prozor" aria-labelledby="prozorNaslov">
+    <form method="dialog" class="prozor__forma">
+      <header class="prozor__glava">
+        <div class="prozor__ikona" id="prozorIkona"></div>
+        <div>
+          <p class="nadnaslov" id="prozorNadnaslov"></p>
+          <h2 id="prozorNaslov"></h2>
+        </div>
+        <button class="prozor__x" value="zatvori" aria-label="Zatvori">×</button>
+      </header>
+      <p class="prozor__najava" id="prozorNajava"></p>
+      <div class="prozor__tijelo" id="prozorTijelo"></div>
+      <footer class="prozor__dno">
+        <p class="prozor__status" id="prozorStatus"></p>
+        <button class="gumb gumb--glavni" value="ok" autofocus>Nastavi istraživati</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- kopija fotografije koja "leti" s naslovnice u labirint dok se skrola -->
+  <div class="letac heks" id="letac" aria-hidden="true" hidden>
+    <div class="heks__okvir"><img id="letacSlika" src="images/profil.svg" alt=""></div>
+  </div>
+
+  <noscript><p class="noscript">Za labirint je potreban JavaScript.</p></noscript>
+</body>
+</html>
